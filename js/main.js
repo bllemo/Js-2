@@ -19,12 +19,12 @@ Vue.component('note-card', {
     `,
     data() {
         return {
-            newItemText: '', // Переменная для хранения текста нового пункта
+            newItemText: '', 
         };
     },
     computed: {
         itemCount() {
-            return this.card.items.length; // Количество пунктов в карточке
+            return this.card.items.length; 
         }
     },
     methods: {
@@ -36,9 +36,9 @@ Vue.component('note-card', {
         },
         addItem() {
             if (this.newItemText.trim() !== '' && this.itemCount < 5) {
-                this.card.items.push({ text: this.newItemText, completed: false }); // Добавляем новый пункт
-                this.newItemText = ''; // Очищаем поле ввода
-                this.updateCard(); // Обновляем карточку
+                this.card.items.push({ text: this.newItemText, completed: false }); 
+                this.newItemText = ''; 
+                this.updateCard(); 
             }
         }
     }
@@ -93,52 +93,52 @@ Vue.component('note-app', {
         },
         addCard(column) {
             const newCard = {
-                id: this.nextCardId++, // Увеличиваем ID для новой карточки
-                title: `Карточка ${this.nextCardId}`, // Заголовок карточки
-                color: '#f9f9f9', // Цвет по умолчанию
+                id: this.nextCardId++, 
+                title: `Карточка ${this.nextCardId}`, 
+                color: '#f9f9f9',
                 items: [
                     { text: 'Пункт 1', completed: false },
                     { text: 'Пункт 2', completed: false },
                     { text: 'Пункт 3', completed: false }
                 ],
-                completedDate: null // Дата завершения по умолчанию
+                completedDate: null 
             };
-            column.cards.push(newCard); // Добавляем новую карточку в колонку
-            this.saveCards(); // Сохраняем изменения в localStorage
+            column.cards.push(newCard); 
+            this.saveCards(); 
         },
         removeCard(cardId) {
             for (let column of this.columns) {
-                const index = column.cards.findIndex(card => card.id === cardId); // Находим индекс карточки
+                const index = column.cards.findIndex(card => card.id === cardId); 
                 if (index !== -1) {
-                    column.cards.splice(index, 1); // Удаляем карточку из колонки
-                    this.saveCards(); // Сохраняем изменения в localStorage
-                    break; // Выходим из цикла после удаления
+                    column.cards.splice(index, 1); 
+                    this.saveCards(); 
+                    break; 
                 }
             }
         },
         updateCard(card) {
-            const completedItems = card.items.filter(item => item.completed).length; // Считаем завершенные пункты
-            const totalItems = card.items.length; // Общее количество пунктов
+            const completedItems = card.items.filter(item => item.completed).length; 
+            const totalItems = card.items.length; 
 
             if (totalItems > 0) {
-                const completionRate = completedItems / totalItems; // Рассчитываем процент завершения
+                const completionRate = completedItems / totalItems; 
 
                 if (completionRate > 0.5 && this.columns[0].cards.includes(card)) {
-                    this.moveCard(card, 1); // Перемещение во второй столбец
+                    this.moveCard(card, 1); 
                 } else if (completionRate === 1 && this.columns[1].cards.includes(card)) {
-                    this.moveCard(card, 2); // Перемещение в третий столбец
-                    card.completedDate = new Date().toLocaleString(); // Установка даты завершения
+                    this.moveCard(card, 2); 
+                    card.completedDate = new Date().toLocaleString(); 
                 }
             }
-            this.saveCards(); // Сохраняем изменения в localStorage
+            this.saveCards(); 
         },
         moveCard(card, targetColumnIndex) {
             for (let column of this.columns) {
-                const index = column.cards.findIndex(c => c.id === card.id); // Находим индекс карточки
+                const index = column.cards.findIndex(c => c.id === card.id); 
                 if (index !== -1) {
-                    column.cards.splice(index, 1); // Удаление из текущего столбца
-                    this.columns[targetColumnIndex].cards.push(card); // Добавление в целевой столбец
-                    break; // Выходим из цикла после перемещения
+                    column.cards.splice(index, 1); 
+                    this.columns[targetColumnIndex].cards.push(card); 
+                    break; 
                 }
             }
         }
@@ -159,7 +159,7 @@ Vue.component('note-app', {
     `
 });
 
-// Создание экземпляра Vue приложения
+
 new Vue({
-    el: '#app' // Привязываем приложение к элементу с id "app"
+    el: '#app' 
 });
